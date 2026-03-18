@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IRONVAULT | Premium Fitness Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #0a0a0a;
+        --primary-alt: #111111;
+        --secondary: #1a1a1a;
+        --accent: #39ff14;
+        --accent-glow: rgba(57, 255, 20, 0.3);
+        --accent-dim: rgba(57, 255, 20, 0.1);
+        --text-primary: #ffffff;
+        --text-secondary: #888888;
+        --metallic: #2a2a2a;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--primary);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* Navigation */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 1.5rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.4s ease;
+        background: linear-gradient(180deg, rgba(10, 10, 10, 0.8) 0%, transparent 100%);
+      }
+
+      .navbar.scrolled {
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 5%;
+        box-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 900;
+        letter-spacing: 3px;
+        color: var(--text-primary);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo-mark {
+        width: 40px;
+        height: 40px;
+        background: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.5rem;
+        color: var(--primary);
+        clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--text-primary);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        position: relative;
+        transition: color 0.3s;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent);
+        transition: width 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        padding: 0.8rem 2rem;
+        background: transparent;
+        border: 2px solid var(--accent);
+        color: var(--accent);
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+      }
+
+      .nav-cta:hover {
+        background: var(--accent);
+        color: var(--primary);
+        box-shadow: 0 0 30px var(--accent-glow);
+      }
+
+      .mobile-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        z-index: 1001;
+      }
+
+      .mobile-toggle span {
+        width: 30px;
+        height: 2px;
+        background: var(--text-primary);
+        transition: all 0.3s;
+      }
+
+      /* Mobile Menu - hidden on desktop */
+      .mobile-menu {
+        display: none;
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-alt) 50%,
+          #0d0d0d 100%
+        );
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 80%,
+            rgba(57, 255, 20, 0.08) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 80% 20%,
+            rgba(57, 255, 20, 0.05) 0%,
+            transparent 40%
+          );
+      }
+
+      .hero-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 60px 60px;
+        transform: perspective(500px) rotateX(60deg);
+        transform-origin: top;
+      }
+
+      .hero-content {
+        text-align: center;
+        z-index: 10;
+        padding: 0 5%;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        font-size: 0.75rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 2rem;
+        animation: fadeInDown 1s ease;
+      }
+
+      .hero h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(3.5rem, 10vw, 8rem);
+        letter-spacing: 8px;
+        line-height: 0.95;
+        margin-bottom: 1.5rem;
+        animation: fadeInUp 1s ease 0.2s both;
+      }
+
+      .hero h1 span {
+        color: var(--accent);
+        text-shadow: 0 0 40px var(--accent-glow);
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        font-weight: 300;
+        letter-spacing: 2px;
+        margin-bottom: 3rem;
+        animation: fadeInUp 1s ease 0.4s both;
+      }
+
+      .hero-ctas {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeInUp 1s ease 0.6s both;
+      }
+
+      .btn-primary {
+        padding: 1.2rem 3rem;
+        background: var(--accent);
+        border: none;
+        color: var(--primary);
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 40px var(--accent-glow);
+      }
+
+      .btn-secondary {
+        padding: 1.2rem 3rem;
+        background: transparent;
+        border: 2px solid var(--text-secondary);
+        color: var(--text-primary);
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--text-primary);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 4rem;
+        margin-top: 5rem;
+        animation: fadeInUp 1s ease 0.8s both;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-family: "Orbitron", sans-serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .stat-label {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      /* Section Styles */
+      section {
+        padding: 6rem 5%;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-label {
+        color: var(--accent);
+        font-size: 0.8rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      .section-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        letter-spacing: 4px;
+      }
+
+      /* Class Schedule */
+      .schedule-section {
+        background: var(--primary-alt);
+      }
+
+      .schedule-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .schedule-tab {
+        padding: 0.8rem 2rem;
+        background: transparent;
+        border: 1px solid var(--metallic);
+        color: var(--text-secondary);
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .schedule-tab:hover,
+      .schedule-tab.active {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-dim);
+      }
+
+      .schedule-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 1px;
+        background: var(--metallic);
+        border: 1px solid var(--metallic);
+      }
+
+      .schedule-header {
+        background: var(--secondary);
+        padding: 1.5rem 1rem;
+        text-align: center;
+      }
+
+      .schedule-header span {
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .schedule-cell {
+        background: var(--primary-alt);
+        padding: 1rem 0.5rem;
+        min-height: 100px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .schedule-cell:hover {
+        background: var(--secondary);
+      }
+
+      .schedule-cell.has-class {
+        border-left: 2px solid var(--accent);
+      }
+
+      .class-time {
+        font-size: 0.7rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.3rem;
+      }
+
+      .class-name {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        text-align: center;
+      }
+
+      .class-name.highlight {
+        color: var(--accent);
+      }
+
+      /* Pricing Section */
+      .pricing-section {
+        background: linear-gradient(
+          180deg,
+          var(--primary-alt) 0%,
+          var(--primary) 100%
+        );
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .pricing-card {
+        background: var(--secondary);
+        border: 1px solid var(--metallic);
+        padding: 3rem 2rem;
+        text-align: center;
+        transition: all 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pricing-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--metallic);
+        transition: background 0.4s;
+      }
+
+      .pricing-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--accent);
+      }
+
+      .pricing-card:hover::before {
+        background: var(--accent);
+      }
+
+      .pricing-card.featured {
+        border-color: var(--accent);
+        background: linear-gradient(
+          180deg,
+          rgba(57, 255, 20, 0.05) 0%,
+          var(--secondary) 100%
+        );
+      }
+
+      .pricing-card.featured::before {
+        background: var(--accent);
+      }
+
+      .pricing-card.featured::after {
+        content: "MOST POPULAR";
+        position: absolute;
+        top: 20px;
+        right: -35px;
+        background: var(--accent);
+        color: var(--primary);
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        padding: 0.3rem 3rem;
+        transform: rotate(45deg);
+      }
+
+      .pricing-tier {
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+      }
+
+      .pricing-price {
+        font-family: "Orbitron", sans-serif;
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .pricing-price span {
+        font-size: 1rem;
+        color: var(--text-secondary);
+      }
+
+      .pricing-period {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+
+      .pricing-features {
+        list-style: none;
+        margin-bottom: 2rem;
+      }
+
+      .pricing-features li {
+        padding: 0.8rem 0;
+        border-bottom: 1px solid var(--metallic);
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      .pricing-features li::before {
+        content: "✓";
+        color: var(--accent);
+        margin-right: 10px;
+      }
+
+      .pricing-cta {
+        width: 100%;
+        padding: 1rem;
+        background: transparent;
+        border: 2px solid var(--text-secondary);
+        color: var(--text-primary);
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .pricing-cta:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .pricing-card.featured .pricing-cta {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--primary);
+      }
+
+      .pricing-card.featured .pricing-cta:hover {
+        background: transparent;
+        color: var(--accent);
+      }
+
+      /* Facilities Section */
+      .facilities-section {
+        background: var(--primary);
+      }
+
+      .facilities-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+      }
+
+      .facility-card {
+        background: var(--secondary);
+        border: 1px solid var(--metallic);
+        padding: 3rem 2rem;
+        text-align: center;
+        transition: all 0.4s;
+      }
+
+      .facility-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-5px);
+      }
+
+      .facility-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1.5rem;
+        background: var(--accent-dim);
+        border: 1px solid var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: var(--accent);
+      }
+
+      .facility-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+      }
+
+      .facility-desc {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+      }
+
+      /* Trainers Section */
+      .trainers-section {
+        background: var(--primary-alt);
+      }
+
+      .trainers-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+      }
+
+      .trainer-card {
+        background: var(--secondary);
+        border: 1px solid var(--metallic);
+        overflow: hidden;
+        transition: all 0.4s;
+      }
+
+      .trainer-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-5px);
+      }
+
+      .trainer-image {
+        width: 100%;
+        aspect-ratio: 1;
+        background: linear-gradient(
+          135deg,
+          var(--metallic) 0%,
+          var(--secondary) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .trainer-image::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60%;
+        height: 60%;
+        background: var(--metallic);
+        border-radius: 50%;
+      }
+
+      .trainer-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 50%,
+          var(--secondary) 100%
+        );
+      }
+
+      .trainer-placeholder {
+        position: relative;
+        z-index: 1;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 4rem;
+        color: var(--text-secondary);
+        opacity: 0.3;
+      }
+
+      .trainer-info {
+        padding: 1.5rem;
+      }
+
+      .trainer-name {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.3rem;
+      }
+
+      .trainer-title {
+        font-size: 0.75rem;
+        color: var(--accent);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+
+      .trainer-specialty {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+
+      /* CTA Section */
+      .cta-section {
+        padding: 8rem 5%;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          var(--primary-alt) 0%,
+          var(--primary) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(57, 255, 20, 0.1) 0%,
+          transparent 70%
+        );
+      }
+
+      .cta-content {
+        position: relative;
+        z-index: 10;
+      }
+
+      .cta-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        letter-spacing: 4px;
+        margin-bottom: 1.5rem;
+      }
+
+      .cta-title span {
+        color: var(--accent);
+      }
+
+      .cta-subtitle {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        margin-bottom: 3rem;
+        font-weight: 300;
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--primary-alt);
+        border-top: 1px solid var(--metallic);
+        padding: 4rem 5% 2rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 3rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .footer-brand .logo {
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-brand p {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-social {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .footer-social a {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--metallic);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .footer-social a:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-dim);
+      }
+
+      .footer-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.8rem;
+      }
+
+      .footer-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      .footer-contact p {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .footer-bottom {
+        max-width: 1400px;
+        margin: 3rem auto 0;
+        padding-top: 2rem;
+        border-top: 1px solid var(--metallic);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Mobile Styles */
+      @media (max-width: 1024px) {
+        .facilities-grid,
+        .trainers-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .schedule-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 1rem 5%;
+        }
+
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+
+        .mobile-toggle {
+          display: flex;
+        }
+
+        .mobile-menu {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(10, 10, 10, 0.98);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 2rem;
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.3s;
+          z-index: 999;
+        }
+
+        .mobile-menu.active {
+          display: flex;
+          opacity: 1;
+          visibility: visible;
+        }
+
+        .mobile-menu a {
+          color: var(--text-primary);
+          text-decoration: none;
+          font-family: "Bebas Neue", sans-serif;
+          font-size: 2rem;
+          letter-spacing: 3px;
+        }
+
+        .hero-stats {
+          flex-direction: column;
+          gap: 2rem;
+        }
+
+        .schedule-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .schedule-header {
+          display: none;
+        }
+
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .facilities-grid,
+        .trainers-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .footer-social {
+          justify-content: center;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <a href="#" class="logo">
+        <div class="logo-mark">IV</div>
+        IRONVAULT
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+      </ul>
+      <a href="#pricing" class="nav-cta">Join Now</a>
+      <div class="mobile-toggle" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero" onclick="toggleMobileMenu()">Home</a>
+      <a href="#classes" onclick="toggleMobileMenu()">Classes</a>
+      <a href="#schedule" onclick="toggleMobileMenu()">Schedule</a>
+      <a href="#pricing" onclick="toggleMobileMenu()">Pricing</a>
+      <a href="#facilities" onclick="toggleMobileMenu()">Facilities</a>
+      <a href="#trainers" onclick="toggleMobileMenu()">Trainers</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="hero-badge">Elite Fitness Redefined</div>
+        <h1>TRAIN AT A<br /><span>DIFFERENT LEVEL</span></h1>
+        <p class="hero-subtitle">
+          Where elite performance meets uncompromising luxury
+        </p>
+        <div class="hero-ctas">
+          <a href="#pricing" class="btn-primary">Join Now</a>
+          <a href="#schedule" class="btn-secondary">View Classes</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Elite Trainers</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Classes Weekly</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">5K+</div>
+            <div class="stat-label">Members</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section class="classes-section" id="classes">
+      <div class="section-header fade-in">
+        <div class="section-label">Our Programs</div>
+        <h2 class="section-title">CLASSES DESIGNED TO TRANSFORM</h2>
+      </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="schedule-section" id="schedule">
+      <div class="section-header fade-in">
+        <div class="section-label">Weekly Timetable</div>
+        <h2 class="section-title">FIND YOUR PERFECT SESSION</h2>
+      </div>
+
+      <div class="schedule-tabs fade-in">
+        <button class="schedule-tab active">All Classes</button>
+        <button class="schedule-tab">HIIT</button>
+        <button class="schedule-tab">Strength</button>
+        <button class="schedule-tab">Boxing</button>
+        <button class="schedule-tab">Yoga</button>
+      </div>
+
+      <div class="schedule-grid fade-in">
+        <div class="schedule-header"><span>Mon</span></div>
+        <div class="schedule-header"><span>Tue</span></div>
+        <div class="schedule-header"><span>Wed</span></div>
+        <div class="schedule-header"><span>Thu</span></div>
+        <div class="schedule-header"><span>Fri</span></div>
+        <div class="schedule-header"><span>Sat</span></div>
+        <div class="schedule-header"><span>Sun</span></div>
+
+        <div class="schedule-cell has-class">
+          <span class="class-time">6:00 AM</span>
+          <span class="class-name highlight">HIIT</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">6:30 AM</span>
+          <span class="class-name">Strength</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">6:00 AM</span>
+          <span class="class-name highlight">Boxing</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">6:30 AM</span>
+          <span class="class-name">Yoga</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">6:00 AM</span>
+          <span class="class-name highlight">HIIT</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">8:00 AM</span>
+          <span class="class-name">Strength</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">9:00 AM</span>
+          <span class="class-name">Yoga</span>
+        </div>
+
+        <div class="schedule-cell has-class">
+          <span class="class-time">9:00 AM</span>
+          <span class="class-name">Yoga</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">9:30 AM</span>
+          <span class="class-name highlight">HIIT</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">9:00 AM</span>
+          <span class="class-name">Boxing</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">9:30 AM</span>
+          <span class="class-name highlight">HIIT</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">9:00 AM</span>
+          <span class="class-name">Strength</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">10:00 AM</span>
+          <span class="class-name highlight">HIIT</span>
+        </div>
+        <div class="schedule-cell"></div>
+
+        <div class="schedule-cell has-class">
+          <span class="class-time">12:00 PM</span>
+          <span class="class-name">Conditioning</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">12:00 PM</span>
+          <span class="class-name highlight">Boxing</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">12:00 PM</span>
+          <span class="class-name">Strength</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">12:00 PM</span>
+          <span class="class-name">Yoga</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">12:00 PM</span>
+          <span class="class-name highlight">Boxing</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">12:00 PM</span>
+          <span class="class-name">Conditioning</span>
+        </div>
+        <div class="schedule-cell"></div>
+
+        <div class="schedule-cell has-class">
+          <span class="class-time">5:30 PM</span>
+          <span class="class-name highlight">HIIT</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">5:30 PM</span>
+          <span class="class-name">Strength</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">5:30 PM</span>
+          <span class="class-name highlight">Boxing</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">5:30 PM</span>
+          <span class="class-name">Yoga</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">5:30 PM</span>
+          <span class="class-name highlight">HIIT</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">4:00 PM</span>
+          <span class="class-name">Boxing</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">5:00 PM</span>
+          <span class="class-name">HIIT</span>
+        </div>
+
+        <div class="schedule-cell has-class">
+          <span class="class-time">7:00 PM</span>
+          <span class="class-name">Boxing</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">7:00 PM</span>
+          <span class="class-name highlight">HIIT</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">7:00 PM</span>
+          <span class="class-name">Strength</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">7:00 PM</span>
+          <span class="class-name highlight">HIIT</span>
+        </div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">7:00 PM</span>
+          <span class="class-name">Boxing</span>
+        </div>
+        <div class="schedule-cell"></div>
+        <div class="schedule-cell has-class">
+          <span class="class-time">6:00 PM</span>
+          <span class="class-name highlight">Yoga</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+      <div class="section-header fade-in">
+        <div class="section-label">Membership</div>
+        <h2 class="section-title">CHOOSE YOUR PATH</h2>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card fade-in">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-price">$99<span>/mo</span></div>
+          <div class="pricing-period">Billed monthly</div>
+          <ul class="pricing-features">
+            <li>Standard gym access</li>
+            <li>2 classes per week</li>
+            <li>Locker room access</li>
+            <li>Free parking</li>
+          </ul>
+          <button class="pricing-cta">Get Started</button>
+        </div>
+
+        <div class="pricing-card featured fade-in">
+          <div class="pricing-tier">Pro</div>
+          <div class="pricing-price">$179<span>/mo</span></div>
+          <div class="pricing-period">Billed monthly</div>
+          <ul class="pricing-features">
+            <li>Unlimited gym access</li>
+            <li>Unlimited classes</li>
+            <li>Recovery zone access</li>
+            <li>Towel service</li>
+            <li>Guest passes (2/month)</li>
+          </ul>
+          <button class="pricing-cta">Get Started</button>
+        </div>
+
+        <div class="pricing-card fade-in">
+          <div class="pricing-tier">Elite</div>
+          <div class="pricing-price">$299<span>/mo</span></div>
+          <div class="pricing-period">Billed monthly</div>
+          <ul class="pricing-features">
+            <li>Everything in Pro</li>
+            <li>4 personal training sessions</li>
+            <li>Nutrition consultation</li>
+            <li>Priority booking</li>
+            <li>Exclusive member events</li>
+            <li>Spa access</li>
+          </ul>
+          <button class="pricing-cta">Get Started</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="facilities-section" id="facilities">
+      <div class="section-header fade-in">
+        <div class="section-label">The Experience</div>
+        <h2 class="section-title">WORLD-CLASS FACILITIES</h2>
+      </div>
+
+      <div class="facilities-grid">
+        <div class="facility-card fade-in">
+          <div class="facility-icon">⚡</div>
+          <h3 class="facility-title">Equipment</h3>
+          <p class="facility-desc">
+            State-of-the-art Hammer Strength equipment, premium free weights,
+            and cutting-edge cardio machines.
+          </p>
+        </div>
+
+        <div class="facility-card fade-in">
+          <div class="facility-icon">💪</div>
+          <h3 class="facility-title">Personal Training</h3>
+          <p class="facility-desc">
+            One-on-one sessions with elite certified trainers tailored to your
+            specific goals and fitness level.
+          </p>
+        </div>
+
+        <div class="facility-card fade-in">
+          <div class="facility-icon">🔄</div>
+          <h3 class="facility-title">Recovery Zone</h3>
+          <p class="facility-desc">
+            Professional recovery facilities including sauna, steam room, and
+            compression therapy.
+          </p>
+        </div>
+
+        <div class="facility-card fade-in">
+          <div class="facility-icon">✨</div>
+          <h3 class="facility-title">Luxury Amenities</h3>
+          <p class="facility-desc">
+            Premium changing facilities, designer toiletries, and complimentary
+            refreshments.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section class="trainers-section" id="trainers">
+      <div class="section-header fade-in">
+        <div class="section-label">The Team</div>
+        <h2 class="section-title">MEET OUR TRAINERS</h2>
+      </div>
+
+      <div class="trainers-grid">
+        <div class="trainer-card fade-in">
+          <div class="trainer-image">
+            <span class="trainer-placeholder">JD</span>
+          </div>
+          <div class="trainer-info">
+            <h3 class="trainer-name">James Donovan</h3>
+            <div class="trainer-title">Head of Training</div>
+            <p class="trainer-specialty">Strength & Conditioning</p>
+          </div>
+        </div>
+
+        <div class="trainer-card fade-in">
+          <div class="trainer-image">
+            <span class="trainer-placeholder">SK</span>
+          </div>
+          <div class="trainer-info">
+            <h3 class="trainer-name">Sarah Kim</h3>
+            <div class="trainer-title">Senior Trainer</div>
+            <p class="trainer-specialty">HIIT & Boxing</p>
+          </div>
+        </div>
+
+        <div class="trainer-card fade-in">
+          <div class="trainer-image">
+            <span class="trainer-placeholder">MR</span>
+          </div>
+          <div class="trainer-info">
+            <h3 class="trainer-name">Marcus Rivera</h3>
+            <div class="trainer-title">Trainer</div>
+            <p class="trainer-specialty">Functional Fitness</p>
+          </div>
+        </div>
+
+        <div class="trainer-card fade-in">
+          <div class="trainer-image">
+            <span class="trainer-placeholder">EW</span>
+          </div>
+          <div class="trainer-info">
+            <h3 class="trainer-name">Emma Watson</h3>
+            <div class="trainer-title">Wellness Coach</div>
+            <p class="trainer-specialty">Yoga & Mobility</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-content fade-in">
+        <h2 class="cta-title">
+          START YOUR<br /><span>TRANSFORMATION</span> TODAY
+        </h2>
+        <p class="cta-subtitle">
+          Join IRONVAULT and experience fitness at its elite
+        </p>
+        <a href="#pricing" class="btn-primary">Begin Your Journey</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-mark">IV</div>
+            IRONVAULT
+          </a>
+          <p>
+            Where elite performance meets uncompromising luxury. Transform your
+            body, elevate your mind.
+          </p>
+          <div class="footer-social">
+            <a href="#">IG</a>
+            <a href="#">FB</a>
+            <a href="#">TW</a>
+            <a href="#">YT</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#classes">Classes</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#trainers">Trainers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4 class="footer-title">Location</h4>
+          <div class="footer-contact">
+            <p>123 Fitness Avenue<br />Manhattan, NY 10001</p>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4 class="footer-title">Contact</h4>
+          <div class="footer-contact">
+            <p>hello@ironvault.com</p>
+            <p>+1 (212) 555-0199</p>
+            <p>Mon - Fri: 5AM - 11PM</p>
+            <p>Sat - Sun: 6AM - 10PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 IRONVAULT. All rights reserved.</p>
+        <p>Designed for the elite.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Navbar scroll effect
+      window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 20) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+
+      // Mobile menu toggle
+      function toggleMobileMenu() {
+        const mobileMenu = document.getElementById("mobileMenu");
+        mobileMenu.classList.toggle("active");
+      }
+
+      // Scroll animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".fade-in").forEach((el) => {
+        observer.observe(el);
+      });
+
+      // Schedule tabs
+      document.querySelectorAll(".schedule-tab").forEach((tab) => {
+        tab.addEventListener("click", function () {
+          document
+            .querySelectorAll(".schedule-tab")
+            .forEach((t) => t.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
